@@ -1,0 +1,21 @@
+{
+    "name": "holdify-frontend",
+    "version": "0.1.0",
+    "private": true,
+    "description": "A collector portal frontend for Holdify.",
+    "main": "src/main.jsx",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "start": "vite preview"
+    },
+    "dependencies": {
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-router-dom": "^7.9.4"
+    },
+    "devDependencies": {
+        "vite": "^5.0.0"
+    }
+}

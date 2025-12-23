@@ -1,0 +1,124 @@
+:root {
+  --bg: #0f1720;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #2563eb;
+  --text: #e6eef6;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #071020 0%, #041321 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(90deg, rgba(5,10,20,0.9), rgba(10,20,35,0.9));
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.title {
+  font-weight: 700;
+  font-size: 20px;
+}
+.connect-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.connect-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.dashboard h3 {
+  margin: 18px 0 8px;
+  color: var(--muted);
+}
+
+.summary {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  justify-items: center; /* center cards so fixed-size images align nicely */
+}
+
+/* Image wrapper keeps exact display size */
+.img-wrap {
+  width: 255px;
+  height: 255px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Trait / badge images: force display at 255x255 while preserving crop */
+.card img {
+  width: 255px;
+  height: 255px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+  display: block;
+}
+
+/* Badge overlay (small icon on top-right of trait image) */
+.badge-overlay {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.9);
+  object-fit: contain;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .header-inner { padding: 0 10px; }
+  .connect-btn { padding: 6px 10px; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .img-wrap,
+  .card img {
+    width: 180px;
+    height: 180px;
+  }
+  .badge-overlay { width: 30px; height: 30px; right: 6px; top: 6px; }
+}

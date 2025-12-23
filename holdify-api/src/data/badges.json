@@ -1,0 +1,30 @@
+[
+  {
+    "type": "special",
+    "name": "Collector's Pride",
+    "imageUrl": "https://ibb.co/RGBWcN6G"
+  },
+  {
+    "type": "achievement",
+    "name": "Master Collector",
+    "imageUrl": "https://ibb.co/SXPLFcwW"
+  },
+  {
+    "type": "achievement",
+    "name": "Trait Enthusiast",
+    "imageUrl": "https://ibb.co/MDYGkQMB"
+  },
+  {
+    "type": "event",
+    "name": "Event Participant",
+    "imageUrl": "https://ibb.co/JFKqptwz"
+  },
+  {
+    "type": "loyalty",
+    "name": "Loyal Collector",
+    "imageUrl": "https://ibb.co/jv7JmcH3"
+  },
+  { "type": "background", "badgeName": "Master of Background", "image": "https://files.catbox.moe/xqlbhv.png", "multiplier": 1 },
+  { "type": "foreground", "badgeName": "Master of Foreground", "image": "https://files.catbox.moe/qidt28.png", "multiplier": 2 },
+  { "type": "accessory", "badgeName": "Master of Accessories", "image": "https://files.catbox.moe/tzoqxz.png", "multiplier": 3 }
+]

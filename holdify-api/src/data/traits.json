@@ -1,0 +1,27 @@
+[
+  {
+    "type": "background",
+    "items": [
+      { "name": "Blue Sky", "image": "https://files.catbox.moe/vcrr9l.png", "xp": 3 },
+      { "name": "Green Forest", "image": "https://files.catbox.moe/rc3lzx.png", "xp": 5 },
+      { "name": "Purple Galaxy", "image": "https://files.catbox.moe/czqwom.png", "xp": 8 },
+      { "name": "Orange Sunset", "image": "https://files.catbox.moe/d81i8k.png", "xp": 4 }
+    ]
+  },
+  {
+    "type": "foreground",
+    "items": [
+      { "name": "Golden Sun", "image": "https://files.catbox.moe/mhltwi.png", "xp": 7 },
+      { "name": "Red Rose", "image": "https://files.catbox.moe/xt6gqg.png", "xp": 2 },
+      { "name": "White Cloud", "image": "https://files.catbox.moe/jt1xmm.png", "xp": 1 }
+    ]
+  },
+  {
+    "type": "accessory",
+    "items": [
+      { "name": "Silver Necklace", "image": "https://files.catbox.moe/cdk040.png", "xp": 6 },
+      { "name": "Leather Bracelet", "image": "https://files.catbox.moe/c87nio.png", "xp": 2 },
+      { "name": "Gold Ring", "image": "https://files.catbox.moe/qfvclx.png", "xp": 9 }
+    ]
+  }
+]
