@@ -7,12 +7,14 @@ import React from "react";
   isConnected: boolean
   loading: boolean
 */
-export default function Header({ onConnect, onDisconnect, isConnected, loading }) {
+export default function Header({ onConnect, onDisconnect, isConnected, loading, walletAddress }) {
+  const shortAddr = walletAddress ? (walletAddress.slice(0, 6) + '...' + walletAddress.slice(-4)) : null;
   return (
     <header className="header">
       <div className="header-inner">
         <div className="title">Holdify</div>
         <div className="actions">
+          {shortAddr && <div className="addr">{shortAddr}</div>}
           {!isConnected ? (
             <button
               className="connect-btn"
@@ -20,7 +22,7 @@ export default function Header({ onConnect, onDisconnect, isConnected, loading }
               disabled={loading}
               aria-busy={loading}
             >
-              {loading ? "Connecting..." : "Connect"}
+              {loading ? "Connecting..." : "Connect Wallet"}
             </button>
           ) : (
             <button className="connect-btn" onClick={onDisconnect}>

@@ -37,6 +37,7 @@ export async function getTraits(req, res) {
 
 export async function connectWallet(req, res) {
   try {
+    const { address } = req.body || {};
     const N = Math.floor(Math.random() * 10) + 1;
     const rawTraits = await loadJson('../data/traits.json');
     const badgesData = await loadJson('../data/badges.json');
@@ -65,7 +66,36 @@ export async function connectWallet(req, res) {
     }
 
     const countToPick = Math.min(N, pool.length);
-    const selectedTraits = pickRandomItems(pool, countToPick);
+
+    // If an address is provided, use a deterministic seeded selection
+    let selectedTraits;
+    if (address && typeof address === 'string') {
+      // simple hash -> seed
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < address.length; i++) {
+        h = Math.imul(h ^ address.charCodeAt(i), 16777619) >>> 0;
+      }
+      // mulberry32 seeded RNG
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5) | 0;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(h);
+
+      // seeded shuffle of indices
+      const indices = pool.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      selectedTraits = indices.slice(0, countToPick).map((i) => pool[i]);
+    } else {
+      selectedTraits = pickRandomItems(pool, countToPick);
+    }
 
     const selectedByType = {};
     for (const t of selectedTraits) {
